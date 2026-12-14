@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inshoes · Propuesta de contenido</title>
+<meta name="claude:search" content="Presentación web animada de una propuesta de contenido para una tienda de zapatillas: celulares flotantes con sus reels, ideas de reels por pilar, maquetas de anuncios, proceso mensual y planes con precios. Se recorre como diapositivas con flechas o haciendo scroll, en celeste y azul marino con letra a mano. Es un pitch deck en formato página.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Gochi+Hand&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#6c9fc9;--sky2:#9cc3e3;--ice:#e8f2fa;--navy:#13264a;--ink:#0d1a33;--teal:#2e9cc0;--hot:#ff4f2e;--sun:#ffd23f;--paper:#fbfdff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(40px,7vw,96px)}
+.hand{font-family:"Gochi Hand",cursive}
+section{position:relative;min-height:100vh;padding:clamp(64px,9vh,110px) clamp(16px,5vw,64px);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.wrap{max-width:1240px;margin:0 auto;width:100%;position:relative;z-index:2}
+.lead{font-size:clamp(17px,1.6vw,21px);max-width:62ch}
+.tag{display:block;width:fit-content;font-family:"Gochi Hand",cursive;font-size:clamp(22px,2.4vw,30px);transform:rotate(-3deg);margin-bottom:16px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+
+/* nav */
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--hot);z-index:60;width:0;transition:width .2s}
+#dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:10px}
+#dots button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;cursor:pointer;opacity:.7;transition:.3s;mix-blend-mode:difference}
+#dots button.on{background:#fff;opacity:1;transform:scale(1.35)}
+#ctl{position:fixed;left:14px;bottom:14px;z-index:50;display:flex;gap:8px}
+#ctl button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(13,26,51,.85);color:#fff;cursor:pointer;backdrop-filter:blur(8px)}
+#ctl button:hover{background:var(--hot)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media(max-width:700px){#dots{display:none}}
+
+/* cursor glow */
+#glow{position:fixed;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px;mix-blend-mode:soft-light}
+
+/* ---------- HERO ---------- */
+#hero{background:var(--sky);color:var(--navy);text-align:center;align-items:center}
+#hero .wrap{display:flex;flex-direction:column;align-items:center}
+.logo{width:min(560px,82vw);filter:brightness(0) saturate(100%) invert(12%) sepia(38%) saturate(2300%) hue-rotate(205deg) brightness(92%);clip-path:inset(0 100% 0 0);animation:wipe 1.6s .3s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+#hero h1{font-size:clamp(52px,10vw,150px);color:#fff;margin-top:8px;text-shadow:0 6px 0 var(--navy)}
+#hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(8deg);animation:pop .8s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+#hero .for{font-family:"Gochi Hand",cursive;font-size:clamp(24px,3vw,38px);opacity:0;animation:fade 1s 2.4s forwards}
+#hero .for b{color:#fff;background:var(--hot);padding:0 12px;border-radius:8px;display:inline-block;transform:rotate(-2deg)}
+@keyframes fade{to{opacity:1}}
+.orbit{position:absolute;inset:0;z-index:0;pointer-events:none}
+.fl{position:absolute;width:clamp(110px,14vw,210px);aspect-ratio:1;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(13,26,51,.35);border:5px solid #fff;animation:bob 6s ease-in-out infinite;will-change:transform}
+.fl img{width:100%;height:100%;object-fit:cover}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-26px) rotate(calc(var(--r) * -1))}}
+.scrollhint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;font-family:"Gochi Hand",cursive;font-size:22px;color:var(--navy);animation:nudge 1.6s infinite}
+@keyframes nudge{50%{transform:translate(-50%,8px)}}
+.lace{position:absolute;left:0;right:0;bottom:70px;z-index:0;width:100%;height:140px}
+.lace path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 3s 1s ease forwards;opacity:.7}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- STORY ---------- */
+#story{background:var(--paper)}
+#story h2{color:var(--navy)}
+.story-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.stat{background:var(--ice);border-radius:28px;padding:26px 22px;position:relative;overflow:hidden}
+.stat:nth-child(2){background:var(--sky);color:#fff}
+.stat:nth-child(3){background:var(--navy);color:#fff}
+.stat:nth-child(4){background:var(--hot);color:#fff}
+.stat .n{font-family:Anton,sans-serif;font-size:clamp(48px,6vw,84px);line-height:1}
+.stat p{margin:8px 0 0;font-size:15px}
+.journey{display:flex;align-items:center;gap:14px;margin-top:44px;flex-wrap:wrap}
+.step6{display:flex;gap:6px}
+.step6 i{width:34px;height:34px;border-radius:10px;background:var(--navy);display:block;animation:pairs 2.4s ease-in-out infinite}
+.step6 i:nth-child(2){animation-delay:.1s}.step6 i:nth-child(3){animation-delay:.2s}.step6 i:nth-child(4){animation-delay:.3s}.step6 i:nth-child(5){animation-delay:.4s}.step6 i:nth-child(6){animation-delay:.5s}
+@keyframes pairs{50%{transform:translateY(-10px);background:var(--hot)}}
+.journey .arrow{font-family:"Gochi Hand",cursive;font-size:30px;color:var(--teal)}
+.journey .pill{background:var(--navy);color:#fff;border-radius:999px;padding:10px 20px;font-weight:700}
+.journey .pill.hot{background:var(--hot)}
+@media(max-width:860px){.story-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- IG ---------- */
+#ig{background:var(--navy);color:#fff}
+#ig h2{color:#fff}
+.ighead{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.ighead img{width:96px;height:96px;border-radius:50%;border:4px solid var(--sky2)}
+.ighead .h{font-weight:800;font-size:22px}
+.ighead .bio{opacity:.8;font-size:15px}
+.ignums{display:flex;gap:26px;margin-top:6px}
+.ignums b{font-size:22px;display:block}
+.ignums span{font-size:13px;opacity:.7}
+.river{position:relative;margin:36px -64px 0;padding:30px 0 50px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:28px;width:max-content;animation:slide 48s linear infinite}
+.river:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.phone{position:relative;flex:none;width:220px;aspect-ratio:9/18.5;border-radius:34px;background:#000;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.5);transition:transform .4s;cursor:pointer;text-decoration:none;color:#fff;display:block}
+.phone:nth-child(odd){transform:translateY(26px) rotate(-3deg)}
+.phone:nth-child(even){transform:translateY(-6px) rotate(3deg)}
+.phone:hover{transform:translateY(-14px) scale(1.06) rotate(0)}
+.scr{position:relative;width:100%;height:100%;border-radius:27px;overflow:hidden;background:#222}
+.scr>img{width:100%;height:100%;object-fit:cover;animation:kb 12s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.18) translate(-4%,-3%)}}
+.scr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 28%,transparent 55%,rgba(0,0,0,.75))}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70px;height:18px;border-radius:12px;background:#000;z-index:3}
+.cap{position:absolute;left:12px;right:44px;bottom:16px;z-index:2;font-size:12.5px;line-height:1.35}
+.cap .u{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:6px}
+.cap .u img{width:22px;height:22px;border-radius:50%}
+.hook{position:absolute;left:12px;right:12px;top:22%;z-index:2;font-family:Anton,sans-serif;font-size:21px;line-height:1.08;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hook em{font-style:normal;background:var(--sun);color:var(--ink);padding:0 6px}
+.side{position:absolute;right:9px;bottom:22px;z-index:2;display:flex;flex-direction:column;gap:13px;align-items:center;font-size:11px;font-weight:700}
+.side svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2}
+.views{position:absolute;top:30px;left:12px;z-index:2;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;display:flex;gap:5px;align-items:center}
+.views svg{width:13px;height:13px;fill:#fff}
+.insight{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:10px}
+.big{font-family:Anton,sans-serif;font-size:clamp(70px,11vw,150px);line-height:.9;color:var(--sun)}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px}
+.bar .f{height:22px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar .f i{display:block;height:100%;width:0;background:var(--sky2);border-radius:6px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar.top .f i{background:var(--hot)}
+.bar.top{font-weight:800}
+.note{font-size:13px;opacity:.65;margin-top:12px}
+@media(max-width:860px){.insight{grid-template-columns:minmax(0,1fr)}.river{margin-inline:-16px}.phone{width:180px}.bar{grid-template-columns:110px minmax(0,1fr) 34px}}
+
+/* ---------- WORKS / MISSING ---------- */
+#gap{background:var(--sky);color:var(--navy)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:36px}
+.col{border-radius:32px;padding:30px;background:#fff}
+.col.miss{background:var(--navy);color:#fff}
+.col h3{font-size:clamp(30px,3.4vw,46px);margin-bottom:18px}
+.col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.col li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.col li .ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--sky);color:#fff}
+.col.miss li .ic{background:var(--hot)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- STRATEGY ---------- */
+#plan{background:var(--paper)}
+.msg{font-family:"Gochi Hand",cursive;font-size:clamp(26px,3.4vw,46px);line-height:1.2;color:var(--navy);max-width:24ch;margin:12px 0 30px}
+.msg mark{background:linear-gradient(transparent 55%,var(--sun) 55%);color:inherit}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pil{border:0;text-align:left;cursor:pointer;border-radius:26px;padding:22px 20px;min-height:170px;font:inherit;color:#fff;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.pil:hover{transform:translateY(-6px)}
+.pil.on{transform:translateY(-10px) scale(1.03);box-shadow:0 20px 40px rgba(13,26,51,.3)}
+.pil h3{font-size:clamp(26px,2.6vw,36px);margin-bottom:8px}
+.pil p{margin:0;font-size:14.5px;opacity:.92}
+.pil .k{position:absolute;right:16px;top:12px;font-family:"Gochi Hand",cursive;font-size:20px;opacity:.85}
+.pil.on .k::after{content:" · abierto"}
+.ideas{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:42px;min-height:470px;perspective:1200px}
+.ideas .phone{width:240px;cursor:default;animation:flipin .8s cubic-bezier(.2,1.2,.4,1) both}
+.ideacard:nth-child(2) .phone{animation-delay:.12s}.ideacard:nth-child(3) .phone{animation-delay:.24s}
+.ideas .phone:hover{transform:translateY(-12px) rotate(0) scale(1.04)}
+@keyframes flipin{from{opacity:0;transform:rotateY(80deg) translateY(60px)}}
+.idea-n{position:absolute;top:30px;right:12px;z-index:3;background:var(--hot);color:#fff;font-family:"Gochi Hand",cursive;font-size:16px;padding:2px 10px;border-radius:999px}
+.why{display:block;margin-top:44px;font-size:13.5px;max-width:240px;color:var(--navy);text-align:center}
+.ideacard{display:flex;flex-direction:column;align-items:center}
+@media(max-width:860px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.ideas .phone{width:200px}}
+
+/* ---------- ADS ---------- */
+#ads{background:var(--hot);color:#fff}
+#ads h2{color:#fff}
+.newbadge{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;border-radius:999px;padding:6px 16px;font-size:15px;transform:rotate(-4deg);margin-bottom:14px;animation:wig 2s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(3deg) scale(1.06)}}
+.adsgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center}
+.fan{position:relative;height:560px}
+.ad{position:absolute;left:50%;top:50%;width:270px;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;transform:translate(-50%,-50%);transition:transform 1.1s cubic-bezier(.2,1.1,.3,1),z-index 0s;font-size:13px;cursor:pointer}
+.ad .top{display:flex;gap:8px;align-items:center;padding:10px 12px}
+.ad .top img{width:30px;height:30px;border-radius:50%}
+.ad .top b{display:block;font-size:13px}
+.ad .top span{font-size:11px;color:#667}
+.ad .txt{padding:0 12px 8px;line-height:1.35}
+.ad .media{position:relative;aspect-ratio:4/5;overflow:hidden}
+.ad .media img{width:100%;height:100%;object-fit:cover}
+.ad .ov{position:absolute;left:10px;right:10px;bottom:12px;font-family:Anton,sans-serif;font-size:26px;line-height:1.02;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.ad .ov em{font-style:normal;color:var(--sun)}
+.ad .fmt{position:absolute;top:10px;left:10px;background:var(--navy);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+.ad .cta{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#f1f3f6}
+.ad .cta i{font-style:normal;background:var(--teal);color:#fff;font-weight:700;padding:7px 12px;border-radius:8px;font-size:12px}
+.fan.open .ad:nth-child(1){transform:translate(-128%,-56%) rotate(-12deg)}
+.fan.open .ad:nth-child(2){transform:translate(-90%,-40%) rotate(-6deg)}
+.fan.open .ad:nth-child(3){transform:translate(-50%,-50%) rotate(0)}
+.fan.open .ad:nth-child(4){transform:translate(-10%,-40%) rotate(6deg)}
+.fan.open .ad:nth-child(5){transform:translate(28%,-56%) rotate(12deg)}
+.fan .ad.front{z-index:9;transform:translate(-50%,-52%) scale(1.12) rotate(0)!important}
+.adlist{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.adlist div{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.14);border-radius:18px;padding:14px 16px}
+.adlist b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--sun);flex:none;width:40px}
+.counter{display:flex;align-items:baseline;gap:12px;margin:8px 0 4px}
+.counter .big2{font-family:Anton,sans-serif;font-size:clamp(80px,12vw,170px);line-height:.85}
+@media(max-width:960px){.adsgrid{grid-template-columns:minmax(0,1fr)}.fan{height:480px}.ad{width:210px}.fan.open .ad:nth-child(1){transform:translate(-110%,-56%) rotate(-12deg)}.fan.open .ad:nth-child(5){transform:translate(10%,-56%) rotate(12deg)}}
+
+/* ---------- PROCESS ---------- */
+#how{background:var(--navy);color:#fff}
+.path{position:relative;margin-top:40px}
+.path svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.path svg path{fill:none;stroke:var(--sky2);stroke-width:4;stroke-dasharray:10 12;opacity:.5}
+.steps{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.st{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:20px;transition:background .5s,transform .5s}
+.st.lit{background:var(--sky);border-color:var(--sky);transform:translateY(-6px)}
+.st .num{width:46px;height:46px;border-radius:50%;background:var(--hot);display:grid;place-items:center;font-family:Anton,sans-serif;font-size:22px;margin-bottom:12px}
+.st h3{font-size:26px;margin-bottom:6px}
+.st p{margin:0;font-size:14.5px;opacity:.9}
+.st.star{outline:3px solid var(--sun);outline-offset:4px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- PRICES ---------- */
+#prices{background:var(--ice)}
+#prices h2{color:var(--navy)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;align-items:stretch}
+.pl{background:#fff;border-radius:32px;padding:30px 26px;position:relative;display:flex;flex-direction:column;transition:transform .4s}
+.pl:hover{transform:translateY(-8px) rotate(-.5deg)}
+.pl.rec{background:var(--navy);color:#fff;transform:scale(1.04);box-shadow:0 30px 70px rgba(13,26,51,.35)}
+.pl.rec:hover{transform:scale(1.06)}
+.pl .rib{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--hot);color:#fff;font-family:"Gochi Hand",cursive;font-size:22px;padding:2px 18px;border-radius:10px;white-space:nowrap}
+.pl h3{font-size:38px}
+.pl .price{font-family:Anton,sans-serif;font-size:clamp(40px,4.2vw,58px);margin:6px 0 2px;color:var(--teal)}
+.pl.rec .price{color:var(--sun)}
+.pl .per{font-size:13px;opacity:.7;margin-bottom:16px}
+.pl ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;font-size:15px}
+.pl li{display:flex;gap:10px}
+.pl li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.pl li.new{font-weight:800;background:var(--sun);color:var(--ink);border-radius:10px;padding:6px 8px;margin:2px -8px;animation:glowy 2.4s ease-in-out infinite}
+.pl li.new::before{background-color:var(--hot)}
+@keyframes glowy{50%{box-shadow:0 0 0 5px rgba(255,210,63,.35)}}
+.fine{margin-top:22px;font-size:14px;color:var(--navy);opacity:.8;max-width:80ch}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.pl.rec{transform:none}}
+
+/* ---------- PROMISE ---------- */
+#promise{background:var(--sky);color:var(--navy)}
+.prom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.pr{background:#fff;border-radius:26px;padding:24px 20px;position:relative}
+.stamp{width:62px;height:62px;border-radius:50%;border:4px solid var(--hot);color:var(--hot);display:grid;place-items:center;font-size:30px;font-weight:800;transform:scale(2.4) rotate(-30deg);opacity:0;transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .3s;margin-bottom:14px}
+.in .stamp{transform:rotate(-12deg);opacity:1}
+.pr h3{font-size:26px;margin-bottom:6px}
+.pr p{margin:0;font-size:15px}
+@media(max-width:860px){.prom{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- START ---------- */
+#start{background:var(--navy);color:#fff;text-align:center}
+#start .tag{margin-inline:auto}#start h2{font-size:clamp(56px,10vw,140px)}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:44px 0 30px;text-align:left}
+.tm{border-radius:26px;padding:24px;background:rgba(255,255,255,.08)}
+.tm .mo{font-family:"Gochi Hand",cursive;font-size:28px;color:var(--sky2)}
+.tm h3{font-size:30px;margin:4px 0 6px}
+.tm p{margin:0;opacity:.85;font-size:15px}
+.tm.go{background:var(--hot)}
+.tm.go .mo{color:var(--sun)}
+.conds{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0 36px}
+.conds span{border:2px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font-size:14.5px}
+.next{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:clamp(18px,2vw,24px);padding:18px 34px;border-radius:999px;transform:rotate(-2deg);animation:wig 2.6s ease-in-out infinite}
+.foot{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.75;font-size:14px}
+.foot img{width:180px;filter:brightness(0) invert(1)}
+@media(max-width:760px){.timeline{grid-template-columns:minmax(0,1fr)}}
+
+/* confetti shoes */
+.conf{position:fixed;z-index:70;pointer-events:none;width:46px;height:46px;border-radius:12px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.conf img{width:100%;height:100%;object-fit:cover}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.logo{clip-path:none}#hero h1 span,#hero .for{opacity:1;transform:none}.lace path{stroke-dashoffset:0}.stamp{opacity:1;transform:rotate(-12deg)}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="glow"></div>
+<nav id="dots" aria-label="Diapositivas"></nav>
+<div id="ctl"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button><button id="fs">Pantalla completa</button></div>
+
+<section id="hero" data-name="Inicio">
+  <div class="orbit" id="orbit"></div>
+  <svg class="lace" viewBox="0 0 1200 140" preserveAspectRatio="none"><path d="M0 90 C150 20 260 130 400 70 S650 10 780 80 1020 120 1200 40"/></svg>
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="Inshoes, modern sneakers">
+    <h1 id="htitle" aria-label="Zapatillas con historia"></h1>
+    <p class="for">Propuesta de contenido para <b>Marti y Nico</b> · diciembre 2026</p>
+  </div>
+  <div class="scrollhint">bajá o usá las flechas ↓</div>
+</section>
+
+<section id="story" data-name="Lo que entendemos">
+  <div class="wrap">
+    <span class="tag rv" style="color:var(--teal)">lo que entendemos</span>
+    <h2 class="rv d1">De seis pares en un garage<br>a un local en San Juan</h2>
+    <div class="journey rv d2">
+      <div class="step6" aria-label="seis pares"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="arrow">→</span><span class="pill">garage</span>
+      <span class="arrow">→</span><span class="pill">local en Mendoza Sur 986</span>
+      <span class="arrow">→</span><span class="pill hot">web + envíos a todo el país</span>
+    </div>
+    <div class="story-row">
+      <div class="stat rv d1"><div class="n" data-count="3">0</div><p>años vendiendo zapatillas, hoy con horario comercial</p></div>
+      <div class="stat rv d2"><div class="n"><span data-count="27.7" data-dec="1">0</span>K</div><p>seguidores en Instagram que los conocen a ustedes</p></div>
+      <div class="stat rv d3"><div class="n"><span data-count="70">0</span>%</div><p>de su público son mujeres de 25 a 44 años</p></div>
+      <div class="stat rv d4"><div class="n">$</div><p>el precio es su gran diferencial, con promos que la gente ya conoce</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ig" data-name="Su Instagram hoy">
+  <div class="wrap">
+    <div class="ighead rv">
+      <img src="img/avatar.jpg" alt="Foto de perfil de Inshoes">
+      <div>
+        <div class="h">@inshoes_ok</div>
+        <div class="bio">San Juan, Argentina · Entrega inmediata · Envíos a todo el país · inshoes.com.ar</div>
+        <div class="ignums"><div><b>27,7K</b><span>seguidores</span></div><div><b>202</b><span>publicaciones</span></div><div><b>112K</b><span>vistas en 8 reels, 15 días</span></div></div>
+      </div>
+    </div>
+    <h2 class="rv d1" style="margin-top:22px">Sus reels ya mueven gente</h2>
+  </div>
+  <div class="river rv d2"><div class="track" id="track"></div></div>
+  <div class="wrap">
+    <div class="insight">
+      <div class="rv">
+        <div class="big">53</div>
+        <p class="lead">comentarios tuvo el reel donde aparecen ustedes contando el orgullo de lo que armaron. El reel de promos que más comentó tuvo 11. <b>La gente se engancha con Marti y Nico</b>, y eso es lo que vamos a multiplicar.</p>
+      </div>
+      <div class="bars rv d2" id="bars"></div>
+    </div>
+    <p class="note">Vistas y comentarios públicos de sus reels del 26/11 al 11/12/2026. Las fotos dentro de los celulares son de su tienda online, no las portadas de cada reel. Tocá un celular para abrir el reel en Instagram.</p>
+  </div>
+</section>
+
+<section id="gap" data-name="Lo que falta">
+  <div class="wrap">
+    <span class="tag rv">lo que ya funciona y lo que falta</span>
+    <h2 class="rv d1">Tienen el producto. Falta el sistema.</h2>
+    <div class="cols">
+      <div class="col rv d1"><h3>Ya funciona</h3><ul>
+        <li><span class="ic">✓</span>La gente les compra a ustedes: el orgánico y el boca en boca venden más que los anuncios</li>
+        <li><span class="ic">✓</span>Los carruseles y reels donde aparecen suman seguidores</li>
+        <li><span class="ic">✓</span>Reels de prueba y TikTok todos los días</li>
+        <li><span class="ic">✓</span>Un público femenino al que pocos locales le hablan</li></ul></div>
+      <div class="col miss rv d2"><h3>Falta</h3><ul>
+        <li><span class="ic">!</span>Constancia: hoy el contenido depende de su tiempo libre y se frena cuando cursan</li>
+        <li><span class="ic">!</span>Una estrategia mes a mes, no solo promos</li>
+        <li><span class="ic">!</span>Edición profesional, sin que les coma el día</li>
+        <li><span class="ic">!</span>Creativos pensados para los anuncios, con ustedes como cara</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan" data-name="La estrategia">
+  <div class="wrap">
+    <span class="tag rv" style="color:var(--teal)">la estrategia</span>
+    <p class="msg rv d1">Zapatillas a <mark>buen precio</mark>, de la mano de una pareja de estudiantes que arrancó con <mark>seis pares</mark>.</p>
+    <div class="pillars rv d2" id="pillars" role="tablist"></div>
+    <div class="ideas" id="ideas" aria-live="polite"></div>
+    <p class="note" style="color:var(--navy);text-align:center">Ideas de reels de ejemplo para arrancar. Se ajustan en la primera reunión estratégica.</p>
+  </div>
+</section>
+
+<section id="ads" data-name="Creativos para anuncios">
+  <div class="wrap adsgrid">
+    <div>
+      <span class="newbadge rv">incluido en todos los planes</span>
+      <h2 class="rv d1">Creativos exclusivos para sus anuncios</h2>
+      <div class="counter rv d2"><span class="big2"><span data-count="5">0</span>–<span data-count="10">0</span></span><span class="hand" style="font-size:28px">por mes,<br>además de los reels</span></div>
+      <p class="lead rv d2">Los grabamos en las mismas jornadas en el local, con ustedes como cara. No son reels reciclados: cada uno se piensa para frenar el scroll en Meta y llevar a la compra.</p>
+      <div class="adlist rv d3">
+        <div><b>01</b><span>Ustedes a cámara: un gancho distinto en los primeros 3 segundos para probar cuál vende más.</span></div>
+        <div><b>02</b><span>La promo clara y grande: 2 pares por $90.000, 3 pares por $128.000.</span></div>
+        <div><b>03</b><span>Varias versiones del mismo anuncio para que Meta encuentre la ganadora.</span></div>
+      </div>
+    </div>
+    <div class="fan rv d2" id="fan" aria-label="Maquetas de anuncios"></div>
+  </div>
+</section>
+
+<section id="how" data-name="Cómo trabajamos">
+  <div class="wrap">
+    <span class="tag rv" style="color:var(--sky2)">cómo trabajamos cada mes</span>
+    <h2 class="rv d1">Ocho pasos. Cero improvisación.</h2>
+    <div class="path"><div class="steps" id="steps"></div></div>
+  </div>
+</section>
+
+<section id="prices" data-name="Planes">
+  <div class="wrap">
+    <span class="tag rv" style="color:var(--teal)">planes</span>
+    <h2 class="rv d1">Elijan cómo quieren crecer</h2>
+    <div class="plans" id="plans"></div>
+    <p class="fine rv">Todos incluyen estrategia, guiones, grabación presencial, edición y su aprobación antes de publicar. Cada plan suma todo lo del anterior. Los creativos se graban en las mismas jornadas. Precios en pesos argentinos, por mes.</p>
+  </div>
+</section>
+
+<section id="promise" data-name="Compromiso">
+  <div class="wrap">
+    <span class="tag rv">sabemos que antes trabajaron con agencias que no cumplieron</span>
+    <h2 class="rv d1">Nunca se quedan sin contenido</h2>
+    <div class="prom" id="prom"></div>
+  </div>
+</section>
+
+<section id="start" data-name="Arrancamos">
+  <div class="wrap">
+    <span class="tag rv" style="color:var(--sky2)">arrancamos ahora</span>
+    <h2 class="rv d1">Llegamos a marzo<br>con todo armado</h2>
+    <div class="timeline">
+      <div class="tm rv d1"><div class="mo">diciembre</div><h3>Reunión y plan</h3><p>Eligen el plan, hacemos la primera reunión estratégica y cerramos el calendario.</p></div>
+      <div class="tm rv d2"><div class="mo">enero y febrero</div><h3>Banco de contenido</h3><p>Aprovechamos sus vacaciones para grabar reels y creativos de reserva.</p></div>
+      <div class="tm go rv d3"><div class="mo">vuelta a clases</div><h3>Salimos con todo</h3><p>Ustedes cursan tranquilos y el contenido sale igual, todos los días.</p></div>
+    </div>
+    <div class="conds rv">
+      <span>Pago mensual por adelantado</span><span>Mínimo de tres meses</span><span>Pueden cambiar de plan de un mes a otro</span><span>Válida hasta el 31/12/2026</span>
+    </div>
+    <button class="next rv" id="party">Próximo paso: eligen el plan y agendamos</button>
+    <div class="foot"><img src="img/logo.png" alt="Inshoes"><span>Propuesta de contenido · diciembre 2026</span></div>
+  </div>
+</section>
+
+<script>
+{
+const P=n=>`img/p${n}.jpg`;
+const eye='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+const icons=`<div class="side"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3L11 14M22 3l-7 19-4-8-8-4z"/></svg></div>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* hero title letters */
+const t='Zapatillas con historia';
+document.getElementById('htitle').innerHTML=t.split(' ').map((w,wi)=>'<span style="white-space:nowrap;opacity:1;transform:none;animation:none">'+[...w].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${1.2+(wi*6+i)*.05}s">${c}</span>`).join('')+'</span>').join(' ');
+
+/* floating shoes */
+const spots=[[3,8,-8,1],[84,6,7,6],[-1,40,9,11],[89,38,-9,12],[5,72,6,7],[82,70,-6,3],[18,-6,4,9],[66,-8,-5,10]];
+const orbit=document.getElementById('orbit');
+orbit.innerHTML=spots.map(([x,y,r,n],i)=>`<div class="fl" data-depth="${(i%3+1)*10}" style="left:${x}%;top:${y}%;--r:${r}deg;animation-delay:${-i*.8}s"><img src="${P(n)}" alt=""></div>`).join('');
+const fls=[...orbit.children];
+addEventListener('pointermove',e=>{
+  const g=document.getElementById('glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';
+  const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;
+  fls.forEach(f=>{const d=+f.dataset.depth;f.style.translate=`${-dx*d*2}px ${-dy*d*2}px`});
+});
+
+/* reels */
+const reels=[
+ ['DgaDa5UhqHk',20.3,53,7,'Nos llena de <em>orgullo</em> mostrar todo esto','Nos llena de orgullo poder mostrar todo esto. Gracias a todos por bancarnos siempre'],
+ ['Dg0BXVXho40',18.9,2,6,'Si esperabas una señal para renovar las zapas… <em>es esta</em>','Promos para aprovechar a full: 2 pares $90.000'],
+ ['Dgvow-QB0dZ',16.6,11,8,'Promos para <em>todos</em> los gustos','2 pares por $90.000 · 3 pares por $128.000'],
+ ['DgqVFP8vYBo',16.5,3,11,'¿Vos qué personalidad sos? <em>1, 2 o 3</em>','Encontrá esos y muchos más modelos en nuestro local y web'],
+ ['DgSiXCOhSdC',12.4,7,10,'Ojo al piojo: te cuidamos el <em>bolsillo</em>','En inshoes te cuidamos el bolsillo'],
+ ['DglMmvQPn6j',11.6,8,12,'Diciembre se viene con algo que <em>no te esperás</em>','Estamos preparando una sorpresa para ustedes'],
+ ['DgiBkhLpiZx',9.0,0,1,'¿Quién dijo que cómoda no es <em>linda</em>?','Comodidad, versatilidad y mucho estilo'],
+ ['DgOBLqhhX1H',7.1,0,9,'Explotaron <em>todo</em>','¿Qué esperás para comprar por nuestra web?']
+];
+const phone=(img,hook,cap,views,extra='',href='')=>{
+  const inner=`<div class="scr"><span class="notch"></span><img src="${img}" alt="" loading="lazy">${views?`<span class="views">${eye}${views}</span>`:''}${extra}<div class="hook">${hook}</div>${icons}<div class="cap"><div class="u"><img src="img/avatar.jpg" alt="">inshoes_ok</div>${esc(cap)}</div></div>`;
+  return href?`<a class="phone" href="${href}" target="_blank" rel="noopener" aria-label="Abrir reel en Instagram">${inner}</a>`:`<div class="phone">${inner}</div>`;
+};
+const reelHTML=reels.map(([id,v,c,n,h,cap])=>phone(P(n),h,cap,String(v).replace('.',',')+'K','',`https://www.instagram.com/reel/${id}/`)).join('');
+document.getElementById('track').innerHTML=reelHTML+reelHTML.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
+const max=53;
+document.getElementById('bars').innerHTML='<p style="margin:0 0 6px;font-weight:700">Comentarios por reel</p>'+[...reels].sort((a,b)=>b[2]-a[2]).slice(0,6).map(r=>`<div class="bar ${r[2]===max?'top':''}"><span>${r[2]===max?'Ustedes, el orgullo':esc(r[4].replace(/<[^>]+>/g,'').slice(0,20))+'…'}</span><span class="f"><i data-w="${Math.max(2,r[2]/max*100)}"></i></span><span>${r[2]}</span></div>`).join('');
+
+/* pillars + ideas */
+const pillars=[
+ {name:'Marti y Nico',sub:'Cómo empezaron, estudiar y emprender, el detrás del local',c:'#13264a',ideas:[
+  [5,'Arrancamos con <em>6 pares</em> en un garage','La historia que nadie más puede contar: los humaniza y genera confianza para comprar.'],
+  [3,'Un día estudiando y <em>vendiendo zapas</em>','Formato día en la vida: muestra el esfuerzo real detrás del precio bajo.'],
+  [7,'Lo que nadie te cuenta de <em>emprender en pareja</em>','Tema que ya les dio su reel más comentado: ustedes dos.']]},
+ {name:'Para ellas',sub:'Cómo combinar, modelos que favorecen, el público que los demás no miran',c:'#2e9cc0',ideas:[
+  [7,'3 formas de usar las mismas <em>zapas</em>','Guarda y comparte: alcance gratis entre su 70% de público femenino.'],
+  [1,'Las que más piden <em>las chicas</em> este verano','Prueba social + catálogo en 20 segundos.'],
+  [2,'Cómodas y lindas: <em>sí se puede</em>','Retoma un mensaje que ya usaron y lo convierte en serie.']]},
+ {name:'Precio y promos',sub:'Promos claras y temporadas fuertes: aguinaldo, Navidad, vuelta a clases',c:'#ff4f2e',ideas:[
+  [8,'Armé <em>3 pares</em> con $128.000','La promo contada como un desafío, no como un flyer.'],
+  [6,'¿Cuánto rinde tu <em>aguinaldo</em> en Inshoes?','Temporada fuerte de diciembre con un gancho de plata.'],
+  [10,'Vuelta a clases: el par que <em>aguanta todo el año</em>','Llega en marzo, grabado en el banco de enero.']]},
+ {name:'El local vivo',sub:'Clientes, familias probándose, el día a día con Delfi',c:'#6c9fc9',ideas:[
+  [12,'Le pregunto a clientas <em>qué se llevan</em>','Testimonios reales en el local: lo que más convence.'],
+  [11,'Una familia entera se prueba <em>todo</em>','Muestra que hay talle y modelo para cada uno.'],
+  [13,'Abrimos la caja del <em>nuevo ingreso</em>','Novedad + urgencia: entran pocos pares por modelo.']]}
+];
+const pil=document.getElementById('pillars'),ideas=document.getElementById('ideas');
+pil.innerHTML=pillars.map((p,i)=>`<button class="pil" role="tab" id="pil${i}" style="background:${p.c}" data-i="${i}"><span class="k">pilar ${i+1}</span><h3>${p.name}</h3><p>${p.sub}</p></button>`).join('');
+let cur=0;
+const showP=i=>{cur=i;[...pil.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+  ideas.innerHTML=pillars[i].ideas.map(([n,h,w],k)=>`<div class="ideacard">${phone(P(n),h,'Guion, gancho y cierre escritos para ustedes',null,`<span class="idea-n">idea ${k+1}</span>`)}<span class="why">${w}</span></div>`).join('');};
+pil.addEventListener('click',e=>{const b=e.target.closest('.pil');if(b)showP(+b.dataset.i)});
+showP(0);
+let auto=setInterval(()=>showP((cur+1)%4),7000);
+pil.addEventListener('pointerdown',()=>clearInterval(auto),{once:true});
+
+/* ads */
+const ads=[
+ [7,'UGC · ustedes a cámara','Si sos de San Juan y todavía no viniste, <em>mirá esto</em>','Somos Marti y Nico y arrancamos con seis pares. Hoy te esperamos en el local.'],
+ [8,'Oferta','2 pares <em>$90.000</em><br>3 pares <em>$128.000</em>','En modelos seleccionados de hasta $50.000. Entrega inmediata.'],
+ [6,'Producto','Las que <em>todas</em> están pidiendo','Llegaron de nuevo. Pocos pares por talle.'],
+ [5,'Envíos','Te llegan a <em>todo el país</em>','Comprá por la web y recibilas en tu casa.'],
+ [2,'Combinación','1 par, <em>3 looks</em>','Cómodas, lindas y a buen precio.']
+];
+const fan=document.getElementById('fan');
+fan.innerHTML=ads.map(([n,f,o,t])=>`<div class="ad" tabindex="0"><div class="top"><img src="img/avatar.jpg" alt=""><div><b>inshoes_ok</b><span>Publicidad</span></div></div><div class="txt">${esc(t)}</div><div class="media"><img src="${P(n)}" alt="" loading="lazy"><span class="fmt">${f}</span><div class="ov">${o}</div></div><div class="cta"><span>inshoes.com.ar</span><i>Comprar</i></div></div>`).join('');
+fan.addEventListener('click',e=>{const a=e.target.closest('.ad');if(!a)return;const was=a.classList.contains('front');fan.querySelectorAll('.ad').forEach(x=>x.classList.remove('front'));if(!was)a.classList.add('front')});
+
+/* steps */
+const steps=[['Reunión estratégica','Qué funcionó, qué promos vienen y qué contamos'],['Planificación','El calendario del mes, aprobado por ustedes'],['Guiones','Cada reel y cada creativo con su gancho, mensaje y cierre'],['Grabación presencial','Vamos al local y los dirigimos: reels y creativos en la misma jornada'],['Edición','Profesional, pensada para retener'],['Aprobación','Nada se publica sin su visto bueno'],['Publicación','Con copy, y creativos listos para el administrador de anuncios de Meta'],['Medición','Revisamos números y ajustamos el mes siguiente']];
+document.getElementById('steps').innerHTML=steps.map(([h,p],i)=>`<div class="st rv ${i===3?'star':''}" style="transition-delay:${i*.06}s"><div class="num">${i+1}</div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+/* plans */
+const plans=[
+ {n:'Esencial',p:'$2.000.000',f:['15 reels por mes','5 creativos exclusivos para anuncios|new','1 reunión estratégica al mes','2 jornadas de grabación','Planificación y guiones','Edición profesional','1 ronda de ajustes por reel','Reporte mensual']},
+ {n:'Crecimiento',p:'$2.500.000',rec:1,f:['20 reels por mes','8 creativos exclusivos para anuncios|new','2 reuniones estratégicas al mes','3 jornadas de grabación','4 carruseles con ustedes','8 historias de apoyo','2 rondas de ajustes por reel']},
+ {n:'Autoridad',p:'$3.000.000',f:['25 reels por mes','10 creativos exclusivos para anuncios|new','Reunión estratégica semanal','4 jornadas de grabación','8 carruseles','16 historias de apoyo','Campañas de temporada','Asesoría 1 a 1 y prioridad de agenda']}
+];
+document.getElementById('plans').innerHTML=plans.map((p,i)=>`<div class="pl rv d${i+1} ${p.rec?'rec':''}">${p.rec?'<span class="rib">el recomendado</span>':''}<h3>${p.n}</h3><div class="price">${p.p}</div><div class="per">por mes</div><ul>${p.f.map(x=>{const [t,c]=x.split('|');return `<li class="${c||''}">${t}</li>`}).join('')}</ul></div>`).join('');
+
+/* promise */
+const prom=[['Calendario cerrado','Al inicio de cada mes saben qué sale cada día.'],['Fechas de entrega fijas','Los reels y creativos se entregan en las fechas acordadas, sin excusas.'],['Contenido de reserva','Siempre hay material grabado de más para no cortar nunca.'],['Nada genérico','Cada guion se escribe para ustedes, con su historia y su tono.']];
+document.getElementById('prom').innerHTML=prom.map(([h,p],i)=>`<div class="pr rv d${i+1}"><div class="stamp" style="transition-delay:${.3+i*.15}s">✓</div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+/* reveal + counters + bars */
+const count=el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now();const tick=now=>{const k=Math.min(1,(now-t0)/1400),v=to*(1-(1-k)**3);el.textContent=v.toFixed(dec).replace('.',',');if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');el.querySelectorAll('[data-count]').forEach(count);el.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');if(el.id==='fan')setTimeout(()=>el.classList.add('open'),300);io.unobserve(el)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* process lighting */
+const sts=[...document.querySelectorAll('.st')];let li=0;
+const ioH=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!window.__lit){window.__lit=1;setInterval(()=>{sts.forEach((s,i)=>s.classList.toggle('lit',i===li));li=(li+1)%sts.length},900)}},{threshold:.3});
+ioH.observe(document.getElementById('how'));
+
+/* slide nav */
+const secs=[...document.querySelectorAll('section')];
+const dots=document.getElementById('dots');
+dots.innerHTML=secs.map((s,i)=>`<button aria-label="${s.dataset.name}" title="${s.dataset.name}" data-i="${i}"></button>`).join('');
+const go=i=>secs[Math.max(0,Math.min(secs.length-1,i))].scrollIntoView({behavior:'smooth'});
+const idx=()=>{let b=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)b=i});return b};
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+document.getElementById('prev').onclick=()=>go(idx()-1);
+document.getElementById('next').onclick=()=>go(idx()+1);
+document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)&&!e.target.closest('button,a,.ad')){e.preventDefault();go(idx()+1)}if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(idx()-1)}});
+const onScroll=()=>{const i=idx();[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));const h=document.documentElement;document.getElementById('bar').style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* sneaker confetti */
+document.getElementById('party').addEventListener('click',e=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let k=0;k<26;k++){const d=document.createElement('div');d.className='conf';d.innerHTML=`<img src="${P(1+k%13)}" alt="">`;document.body.appendChild(d);
+    const x=e.clientX,y=e.clientY,a=Math.random()*Math.PI*2,v=200+Math.random()*380;
+    d.animate([{transform:`translate(${x-23}px,${y-23}px) rotate(0) scale(.3)`,opacity:1},{transform:`translate(${x-23+Math.cos(a)*v}px,${y-23+Math.sin(a)*v-160}px) rotate(${Math.random()*720-360}deg) scale(1)`,opacity:1,offset:.6},{transform:`translate(${x-23+Math.cos(a)*v*1.2}px,${innerHeight+80}px) rotate(${Math.random()*900}deg) scale(.9)`,opacity:.9}],{duration:2200+Math.random()*900,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>d.remove();}
+});
+}
+</script>
+</body>
+</html>
